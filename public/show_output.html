@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Details</title>
+</head>
+
+<body>
+
+    <div id="std_info"></div>
+
+    <script>
+
+        fetch('http://localhost:3000/getStudent_info')
+
+            .then(response => response.json())
+
+            .then(data => {
+
+                const stdInfoDiv =
+                    document.getElementById('std_info');
+
+                data.forEach(student => {
+
+                    const studentDiv =
+                        document.createElement('div');
+
+                    studentDiv.innerHTML = `
+
+                        <table border="1">
+
+                            <tr>
+                                <th>First Name</th>
+                                <td>${student.first_name}</td>
+                            </tr>
+
+                            <tr>
+                                <th>Last Name</th>
+                                <td>${student.last_name}</td>
+                            </tr>
+
+                            <tr>
+                                <th>Department</th>
+                                <td>${student.department}</td>
+                            </tr>
+
+                            <tr>
+                                <th>ID No</th>
+                                <td>${student.id_no}</td>
+                            </tr>
+
+                            <tr>
+                                <th>Session</th>
+                                <td>${student.session}</td>
+                            </tr>
+
+                            <tr>
+                                <th>Semester</th>
+                                <td>${student.semester}</td>
+                            </tr>
+
+                            <tr>
+                                <th>Blood Group</th>
+                                <td>${student.blood_group}</td>
+                            </tr>
+
+                            <tr>
+                                <th>Date of Birth</th>
+                                <td>${student.date_of_birth}</td>
+                            </tr>
+
+                            <tr>
+                                <th>Mobile No</th>
+                                <td>${student.mobile_no}</td>
+                            </tr>
+
+                            <tr>
+                                <th>Email</th>
+                                <td>${student.email}</td>
+                            </tr>
+
+                            <tr>
+                                <th>Password</th>
+                                <td>${student.hashedPassword}</td>
+                            </tr>
+
+                            <tr>
+                                <th>Permanent Address</th>
+                                <td>${student.permanent_address}</td>
+                            </tr>
+
+                            <tr>
+                                <th>Present Address</th>
+                                <td>${student.present_address}</td>
+                            </tr>
+
+                        </table>
+
+                        <br>
+
+                    `;
+
+                    stdInfoDiv.appendChild(studentDiv);
+
+                });
+
+            })
+
+            .catch(error =>
+                console.error(
+                    'Error fetching student data:',
+                    error
+                )
+            );
+
+    </script>
+
+</body>
+</html>
